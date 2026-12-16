@@ -1,6 +1,6 @@
 # Сборка приложения под Windows, macOS (Apple Silicon и Intel) и Linux на машинах GitHub.
 #
-# Релиз: поднимите __version__ в hh_auto/__init__.py, закоммитьте, затем Releases → Draft a new release →
+# Релиз: поднимите __version__ в job_auto/__init__.py, закоммитьте, затем Releases → Draft a new release →
 #   тег = эта версия (например 1.0.5-beta) → Publish release. Workflow запустится сам, соберёт все системы
 #   и приложит архивы и SHA256SUMS.txt к этому релизу (~10–15 минут). Описание релиза не трогается.
 # Автообновление в приложении берёт именно эти файлы: архив под свою систему + SHA256SUMS.txt для проверки.
@@ -42,9 +42,9 @@ jobs:
         env:
           TAG: ${{ github.event.release.tag_name }}
         run: |
-          app=$(sed -n 's/^__version__ = "\([^"]*\)".*/\1/p' hh_auto/__init__.py | tr -d '\r')
+          app=$(sed -n 's/^__version__ = "\([^"]*\)".*/\1/p' job_auto/__init__.py | tr -d '\r')
           if [ "${TAG#v}" != "$app" ]; then
-            echo "::error::Тег $TAG не совпадает с версией приложения $app в hh_auto/__init__.py"
+            echo "::error::Тег $TAG не совпадает с версией приложения $app в job_auto/__init__.py"
             exit 1
           fi
 
@@ -78,10 +78,10 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: HH-Auto-Response-${{ runner.os }}-${{ runner.arch }}
+          name: Job-Auto-Response-${{ runner.os }}-${{ runner.arch }}
           path: |
-            dist/HH-Auto-Response-*.zip
-            dist/HH-Auto-Response-*.tar.gz
+            dist/Job-Auto-Response-*.zip
+            dist/Job-Auto-Response-*.tar.gz
           if-no-files-found: error
 
   release:
@@ -101,11 +101,11 @@ jobs:
           TAG: ${{ github.event.release.tag_name }}
         run: |
           version="${TAG#v}"
-          # HH-Auto-Response-windows.zip → HH-Auto-Response-1.0.4-beta-windows.zip
-          for f in HH-Auto-Response-*; do
-            mv "$f" "HH-Auto-Response-${version}-${f#HH-Auto-Response-}"
+          # Job-Auto-Response-windows.zip → Job-Auto-Response-1.0.4-beta-windows.zip
+          for f in Job-Auto-Response-*; do
+            mv "$f" "Job-Auto-Response-${version}-${f#Job-Auto-Response-}"
           done
-          sha256sum HH-Auto-Response-* > SHA256SUMS.txt
+          sha256sum Job-Auto-Response-* > SHA256SUMS.txt
           ls -la
 
       - name: Приложить к релизу

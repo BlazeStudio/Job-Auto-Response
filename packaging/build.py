@@ -1,8 +1,8 @@
 """Сборка приложения под текущую систему.
 
     Windows:  packaging\build.bat (двойной клик) или python packaging/build.py
-    macOS:    ./packaging/build-macos.sh → dist/HH-Auto-Response.app и dist/HH-Auto-Response-macos-<arch>.zip
-    Linux:    ./packaging/build.sh       → dist/HH-Auto-Response/HH-Auto-Response и dist/HH-Auto-Response-linux-<arch>.tar.gz
+    macOS:    ./packaging/build-macos.sh → dist/Job-Auto-Response.app и dist/Job-Auto-Response-macos-<arch>.zip
+    Linux:    ./packaging/build.sh       → dist/Job-Auto-Response/Job-Auto-Response и dist/Job-Auto-Response-linux-<arch>.tar.gz
     Linux из Windows или macOS через Docker: ./packaging/build-linux.sh
     Все три системы сразу — GitHub Actions (.github/workflows/build.yml)
 
@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 VENV = ROOT / ".venv-build"
 DIST = ROOT / "dist"
-APP_NAME = "HH-Auto-Response"
+APP_NAME = "Job-Auto-Response"
 APP_DIR = DIST / APP_NAME
 PLATFORM = {"win32": "windows", "darwin": "macos"}.get(sys.platform, "linux")
 # архитектура в имени архива: Mac бывают на Apple Silicon (arm64) и Intel (x86_64)

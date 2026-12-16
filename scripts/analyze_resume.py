@@ -1,12 +1,12 @@
 """Анализ резюме в консоли — то же, что вкладка «Анализ резюме» в окне программы.
 
     python scripts/analyze_resume.py резюме.pdf                     сравнить с уже собранными вакансиями
-    python scripts/analyze_resume.py резюме.pdf --scan              сначала общий поиск hh по должности из резюме
+    python scripts/analyze_resume.py резюме.pdf --scan              сначала общий поиск сайта по должности из резюме
     python scripts/analyze_resume.py резюме.pdf --scan "python"     …или по своему запросу
-    python scripts/analyze_resume.py                                резюме с hh, сохранённое при откликах
+    python scripts/analyze_resume.py                                резюме с сайта, сохранённое при откликах
 
-Резюме — PDF (на hh: «Скачать» → PDF), DOCX или TXT. Вакансии копятся при обычных откликах и при --scan
-(общий поиск hh без фильтров и подбора под резюме, ни на что не откликается) в data/market.json; после --scan
+Резюме — PDF (на сайте: «Скачать» → PDF), DOCX или TXT. Вакансии копятся при обычных откликах и при --scan
+(общий поиск сайта без фильтров и подбора под резюме, ни на что не откликается) в data/market.json; после --scan
 резюме сравнивается с тем, что нашёл этот поиск. Отчёт печатается в консоль.
 """
 
@@ -16,23 +16,23 @@ import argparse
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет hh_auto лежит в папке проекта
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет job_auto лежит в папке проекта
 
-from hh_auto.analysis import market, report, resume  # noqa: E402
-from hh_auto.app import EXIT_OK, run_market  # noqa: E402
-from hh_auto.core.config import ConfigError, load_config  # noqa: E402
-from hh_auto.core.logger import setup_logging  # noqa: E402
-from hh_auto.core.paths import app_root  # noqa: E402
-from hh_auto.reports.results import ResultsBook  # noqa: E402
+from job_auto.analysis import market, report, resume  # noqa: E402
+from job_auto.app import EXIT_OK, run_market  # noqa: E402
+from job_auto.core.config import ConfigError, load_config  # noqa: E402
+from job_auto.core.logger import setup_logging  # noqa: E402
+from job_auto.core.paths import app_root  # noqa: E402
+from job_auto.reports.results import ResultsBook  # noqa: E402
 
-ROOT = app_root()  # hh-data/ в папке проекта или HH_AUTO_HOME
+ROOT = app_root()  # app-data/ в папке проекта или JOB_AUTO_HOME
 
 
 def parse_args() -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Сравнить резюме с вакансиями hh: навыки, опыт, зарплата, советы")
-    p.add_argument("file", nargs="?", type=Path, help="резюме: PDF, DOCX или TXT (по умолчанию — сохранённое с hh)")
+    p = argparse.ArgumentParser(description="Сравнить резюме с вакансиями сайта: навыки, опыт, зарплата, советы")
+    p.add_argument("file", nargs="?", type=Path, help="резюме: PDF, DOCX или TXT (по умолчанию — сохранённое с сайта)")
     p.add_argument("--scan", metavar="ЗАПРОС", nargs="?", const="",
-                   help="сначала общий поиск hh: по запросу, а без него — по должности из резюме")
+                   help="сначала общий поиск сайта: по запросу, а без него — по должности из резюме")
     p.add_argument("--query", metavar="ВЫДАЧА", default="", help="сравнивать только с вакансиями этой выдачи")
     p.add_argument("--config", type=Path, default=ROOT / "config.toml", help="путь к config.toml")
     return p.parse_args()

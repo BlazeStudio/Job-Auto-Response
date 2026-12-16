@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# macOS-версия приложения: HH-Auto-Response.app и архив dist/HH-Auto-Response-macos-<arm64|x86_64>.zip
+# macOS-версия приложения: Job-Auto-Response.app и архив dist/Job-Auto-Response-macos-<arm64|x86_64>.zip
 #   ./packaging/build-macos.sh
 #
 # Собирается только на Mac: PyInstaller не умеет собирать под другую систему. Архитектура — как у этого Mac

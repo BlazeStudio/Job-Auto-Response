@@ -1,8 +1,8 @@
-# Сайт HH-Auto-Response
+# Сайт Job-Auto-Response
 
 Лендинг и несколько служебных страниц. Живёт в своей папке и никак не связан с приложением: в сборку
 PyInstaller и Docker-образ не попадает, зависимостей с ним не делит. Адрес:
-<https://blazestudio.github.io/HH-Auto-Response/>.
+<https://blazestudio.github.io/Job-Auto-Response/>.
 
 Стек: [Astro](https://astro.build) и Tailwind CSS. На выходе обычный статический HTML без фреймворка в браузере,
 весь JavaScript собирается в один небольшой файл.
@@ -40,13 +40,13 @@ npm run preview
 | Переменная | Зачем |
 |---|---|
 | `SITE_URL` | адрес сайта для canonical, Open Graph и sitemap |
-| `BASE_PATH` | подпапка сайта, сейчас `/HH-Auto-Response`. Локально её нет, сайт открывается от корня |
+| `BASE_PATH` | подпапка сайта, сейчас `/Job-Auto-Response`. Локально её нет, сайт открывается от корня |
 | `GITHUB_TOKEN` | снимает лимит GitHub API при сборке. Без него версия и звёзды тоже обычно подтягиваются |
 
 Сборка с подпапкой локально, в PowerShell (Git Bash на Windows портит такой путь):
 
 ```powershell
-$env:BASE_PATH = '/HH-Auto-Response'; npm run build
+$env:BASE_PATH = '/Job-Auto-Response'; npm run build
 ```
 
 Свой домен подключается в **Settings → Pages → Custom domain**. Подпапка при этом исчезнет сама, менять код не нужно.
@@ -69,7 +69,7 @@ GitHub Pages не даёт задать заголовки ответа, поэ�
 | `src/assets/shots/` | снимки экрана. Копии из `docs/screenshots/dark`, Astro сам сожмёт их в WebP |
 | `public/` | файлы как есть: иконки, `og.png` |
 
-Цвета на сайте значат то же, что в журнале приложения: голубой это действие на hh, фиолетовый это нейросеть, зелёный
+Цвета на сайте значат то же, что в журнале приложения: голубой это действие на сайте, фиолетовый это нейросеть, зелёный
 это готово, янтарный это пропуск.
 
 ## Важные мелочи

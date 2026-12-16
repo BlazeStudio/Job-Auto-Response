@@ -1,10 +1,10 @@
-# HH-Auto-Response на сервере: консольные скрипты + Chromium в виртуальном экране (Xvfb).
-# Для первого входа в hh экран открывается по VNC — только через SSH-туннель (см. README → «Docker на сервере»).
+# Job-Auto-Response на сервере: консольные скрипты + Chromium в виртуальном экране (Xvfb).
+# Для первого входа на сайт экран открывается по VNC — только через SSH-туннель (см. README → «Docker на сервере»).
 FROM python:3.11-slim-bookworm
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONIOENCODING=utf-8 \
-    HH_AUTO_HOME=/data \
+    JOB_AUTO_HOME=/data \
     PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
     DISPLAY=:99 \
     TZ=Europe/Moscow \
@@ -22,7 +22,7 @@ RUN pip install --no-cache-dir -r requirements.txt \
  && python -m playwright install --with-deps chromium \
  && rm -rf /var/lib/apt/lists/*
 
-COPY hh_auto ./hh_auto
+COPY job_auto ./job_auto
 COPY scripts ./scripts
 COPY config.example.toml ./
 COPY docker/entrypoint.sh /entrypoint.sh

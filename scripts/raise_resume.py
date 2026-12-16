@@ -1,6 +1,6 @@
-"""Поднять резюме в поиске hh — бесплатно, раз в 4 часа ([raising] в config.toml).
+"""Поднять резюме в поиске сайта — бесплатно, раз в 4 часа ([raising] в config.toml).
 
-    python scripts/raise_resume.py           поднять, если подошло время (раньше срока hh не трогается)
+    python scripts/raise_resume.py           поднять, если подошло время (раньше срока сайт не трогается)
     python scripts/raise_resume.py --force   попробовать сейчас, не глядя на время прошлого подъёма
 
 Запускайте по расписанию (Планировщик заданий Windows или cron), хоть каждый час: браузер открывается,
@@ -16,19 +16,19 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет hh_auto лежит в папке проекта
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет job_auto лежит в папке проекта
 
-from hh_auto.app import run_raise  # noqa: E402
-from hh_auto.core.config import ConfigError, load_config  # noqa: E402
-from hh_auto.core.logger import log, setup_logging  # noqa: E402
-from hh_auto.core.paths import app_root  # noqa: E402
-from hh_auto.hh import raising  # noqa: E402
+from job_auto.app import run_raise  # noqa: E402
+from job_auto.core.config import ConfigError, load_config  # noqa: E402
+from job_auto.core.logger import log, setup_logging  # noqa: E402
+from job_auto.core.paths import app_root  # noqa: E402
+from job_auto.board import raising  # noqa: E402
 
-ROOT = app_root()  # hh-data/ в папке проекта или HH_AUTO_HOME
+ROOT = app_root()  # app-data/ в папке проекта или JOB_AUTO_HOME
 
 
 def parse_args() -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Поднять резюме в поиске hh (раз в 4 часа)")
+    p = argparse.ArgumentParser(description="Поднять резюме в поиске сайта (раз в 4 часа)")
     p.add_argument("--config", type=Path, default=ROOT / "config.toml", help="путь к config.toml")
     p.add_argument("--force", action="store_true", help="поднять сейчас, даже если по записям ещё рано")
     p.add_argument("-v", "--verbose", action="store_true", help="подробный лог (DEBUG) и в консоли")
@@ -56,7 +56,7 @@ def main() -> int:
         print(f"поднимать резюме ещё рано — следующее {due:%d.%m в %H:%M}")
         return 0
     log_path = setup_logging(ROOT / "logs", args.verbose, name="raise")
-    log.info("HH-Auto-Response: поднять резюме в поиске")
+    log.info("Job-Auto-Response: поднять резюме в поиске")
     return run_raise(cfg, ROOT, log_path)
 
 

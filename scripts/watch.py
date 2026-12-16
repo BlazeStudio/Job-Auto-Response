@@ -14,15 +14,15 @@ import argparse
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет hh_auto лежит в папке проекта
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет job_auto лежит в папке проекта
 
-from hh_auto.app import run_background  # noqa: E402
-from hh_auto.core.config import ConfigError, load_config  # noqa: E402
-from hh_auto.core.logger import log, setup_logging  # noqa: E402
-from hh_auto.core.paths import app_root  # noqa: E402
-from hh_auto.hh import watch  # noqa: E402
+from job_auto.app import run_background  # noqa: E402
+from job_auto.core.config import ConfigError, load_config  # noqa: E402
+from job_auto.core.logger import log, setup_logging  # noqa: E402
+from job_auto.core.paths import app_root  # noqa: E402
+from job_auto.board import watch  # noqa: E402
 
-ROOT = app_root()  # hh-data/ в папке проекта или HH_AUTO_HOME
+ROOT = app_root()  # app-data/ в папке проекта или JOB_AUTO_HOME
 
 
 def parse_args() -> argparse.Namespace:
@@ -48,7 +48,7 @@ def main() -> int:
                                                     " (всё выключено: [raising], [watch], [dream])"))
         return 0
     log_path = setup_logging(ROOT / "logs", args.verbose, name="watch")
-    log.info("HH-Auto-Response: фоновая проверка")
+    log.info("Job-Auto-Response: фоновая проверка")
     return run_background(cfg, ROOT, log_path, tasks=tasks)
 
 

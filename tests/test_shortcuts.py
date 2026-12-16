@@ -9,9 +9,9 @@ import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет hh_auto лежит в папке проекта
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет job_auto лежит в папке проекта
 
-from hh_auto.ui.widgets import shortcut_event  # noqa: E402
+from job_auto.ui.widgets import shortcut_event  # noqa: E402
 
 
 def mac_keycode(virtual: int, char: str) -> int:

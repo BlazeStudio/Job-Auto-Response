@@ -9,7 +9,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from hh_auto.core import power  # noqa: E402
+from job_auto.core import power  # noqa: E402
 
 
 class PowerTest(unittest.TestCase):

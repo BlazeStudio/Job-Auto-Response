@@ -11,7 +11,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from hh_auto.ui import tray  # noqa: E402
+from job_auto.ui import tray  # noqa: E402
 
 
 def fake_xlib(owner: int, fail: bool = False) -> dict:

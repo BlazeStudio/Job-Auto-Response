@@ -51,7 +51,7 @@ const columns = [
           </div>
 
           <div class="grid gap-3 sm:grid-cols-2">
-            <ContactTile icon="telegram" tone="hh" label="Telegram" value={contacts.telegram.label} href={contacts.telegram.url} />
+            <ContactTile icon="telegram" tone="brand" label="Telegram" value={contacts.telegram.label} href={contacts.telegram.url} />
             <ContactTile icon="mail" tone="ai" label="Почта" value={contacts.email} href={`mailto:${contacts.email}`} copy={contacts.email} />
             <ContactTile icon="bug" tone="warn" label="GitHub Issues" value="Сообщить об ошибке" href={links.bugReport} />
             <ContactTile icon="globe" tone="ok" label="Мой сайт" value={contacts.website.label} href={contacts.website.url} />
@@ -65,10 +65,10 @@ const columns = [
     <div class="max-w-sm">
       <a href={sitePath('/')} class="inline-flex items-center gap-2.5 rounded-lg">
         <img src={sitePath('/logo.png')} width="28" height="28" alt="" class="size-7 rounded-md" loading="lazy" />
-        <span class="font-semibold tracking-tight">HH-Auto-Response</span>
+        <span class="font-semibold tracking-tight">Job-Auto-Response</span>
       </a>
       <p class="body-sm mt-4">
-        Программа для автоматических откликов на hh.ru. Работает на вашем компьютере или своём сервере.
+        Программа для автоматических откликов на вакансии. Работает на вашем компьютере или своём сервере.
       </p>
     </div>
 
@@ -96,7 +96,7 @@ const columns = [
     <div class="wrap flex flex-col gap-3 py-6 text-[0.8125rem] leading-relaxed text-fg-3 md:flex-row md:items-start md:justify-between md:gap-10">
       <p>
         © {year} BlazeStudio. Неофициальный проект: он не связан с HeadHunter и не одобрен им.
-        За использование программы и соблюдение правил hh.ru отвечает пользователь.
+        За использование программы и соблюдение правил сайта вакансий отвечает пользователь.
       </p>
       <p class="flex shrink-0 items-center gap-2">
         <Icon name="lock" class="size-3.5" />

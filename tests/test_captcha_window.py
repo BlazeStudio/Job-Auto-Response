@@ -11,8 +11,8 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from hh_auto.core.config import Config  # noqa: E402
-from hh_auto.web import browser  # noqa: E402
+from job_auto.core.config import Config  # noqa: E402
+from job_auto.web import browser  # noqa: E402
 
 
 class CaptchaWindowTest(unittest.TestCase):

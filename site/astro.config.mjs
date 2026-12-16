@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// На GitHub Pages сайт лежит в подпапке: https://blazestudio.github.io/HH-Auto-Response/.
+// На GitHub Pages сайт лежит в подпапке: https://blazestudio.github.io/Job-Auto-Response/.
 // SITE_URL и BASE_PATH подставляет .github/workflows/pages.yml из настроек Pages, поэтому для своего домена
 // здесь ничего менять не придётся. Локально сайт открывается от корня.
 const site = process.env.SITE_URL || 'https://blazestudio.github.io';

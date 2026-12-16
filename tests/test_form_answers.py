@@ -12,13 +12,14 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет hh_auto лежит в папке проекта
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет job_auto лежит в папке проекта
 
-from hh_auto.ai.client import (AiClient, Decision, FormQuestion, documents_answer, documents_question,  # noqa: E402
+from job_auto.ai.client import (AiClient, Decision, FormQuestion, documents_answer, documents_question,  # noqa: E402
                                key_facts, own_words_about, review)
-from hh_auto.core.config import Ai  # noqa: E402
-from hh_auto.hh import raising, resume  # noqa: E402
-from hh_auto.hh.resume import has_city, personal_lines  # noqa: E402
+from job_auto.core.site import SITE_URL  # noqa: E402
+from job_auto.core.config import Ai  # noqa: E402
+from job_auto.board import raising, resume  # noqa: E402
+from job_auto.board.resume import has_city, personal_lines  # noqa: E402
 
 DOCUMENTS = ("Готовы ли вы после телефонного интервью предоставить официальные документы, подтверждающие периоды "
              "работы из резюме (выписку из ЭТК Госуслуг, договоры ГПХ/ИП с актами выполненных работ)?")
@@ -289,9 +290,9 @@ class FakeLocator:
 
 
 class FakePage:
-    """Страницы hh: адрес → (текст блока с резюме, текст всей страницы)."""
+    """Страницы сайта: адрес → (текст блока с резюме, текст всей страницы)."""
 
-    def __init__(self, pages: dict[str, tuple[str, str]], url: str = "https://hh.ru/"):
+    def __init__(self, pages: dict[str, tuple[str, str]], url: str = f"{SITE_URL}/"):
         self.pages, self.url, self.opened = pages, url, []
 
     def locator(self, selector: str) -> FakeLocator:
@@ -300,7 +301,7 @@ class FakePage:
 
 
 class FetchResume(unittest.TestCase):
-    RESUME_URL = "https://hh.ru/resume/abc"
+    RESUME_URL = f"{SITE_URL}/resume/abc"
     TEXT = "Python-разработчик\nОпыт работы: 3 года\n" + "Описание опыта работы. " * 20
 
     def setUp(self):

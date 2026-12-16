@@ -9,7 +9,7 @@ docs
 packaging
 site
 # данные: в образ не попадают, на сервере подключаются как volume
-hh-data
+*-data
 browser-profile
 config.toml
 app_prefs.json

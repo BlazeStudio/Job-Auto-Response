@@ -10,11 +10,11 @@ import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет hh_auto лежит в папке проекта
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет job_auto лежит в папке проекта
 
-from hh_auto.ai.client import (AiClient, AiError, Decision, FormQuestion, drop_sentences_with,  # noqa: E402
+from job_auto.ai.client import (AiClient, AiError, Decision, FormQuestion, drop_sentences_with,  # noqa: E402
                                letter_invented_numbers, letter_invented_tech, reply_invented_numbers)
-from hh_auto.core.config import Ai  # noqa: E402
+from job_auto.core.config import Ai  # noqa: E402
 
 RESUME = """Желаемая должность: Go-разработчик
 Опыт работы: 4 года 2 месяца

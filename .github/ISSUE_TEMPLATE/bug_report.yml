@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Спасибо, что сообщаете! Чем подробнее — тем быстрее получится исправить.
-        Сначала проверьте, что у вас [последняя версия](https://github.com/BlazeStudio/HH-Auto-Response/releases/latest):
+        Сначала проверьте, что у вас [последняя версия](https://github.com/BlazeStudio/Job-Auto-Response/releases/latest):
         «Настройки» → «Прочее» → «Проверить сейчас» — возможно, это уже исправлено.
   - type: input
     id: version

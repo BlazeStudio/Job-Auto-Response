@@ -9,11 +9,11 @@ import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет hh_auto лежит в папке проекта
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет job_auto лежит в папке проекта
 
-from hh_auto.ai.client import (FILTER_PROMPT, FORM_PROMPT, INJECTION_GUARD, LETTER_PROMPT, SYSTEM_PROMPT,  # noqa: E402
+from job_auto.ai.client import (FILTER_PROMPT, FORM_PROMPT, INJECTION_GUARD, LETTER_PROMPT, SYSTEM_PROMPT,  # noqa: E402
                                AiClient, FormQuestion, fix_text_answer)
-from hh_auto.core.config import Ai  # noqa: E402
+from job_auto.core.config import Ai  # noqa: E402
 
 STYLE = "пиши с маленькой буквы, без длинного тире"
 

@@ -1,7 +1,7 @@
 // Всё, что может поменяться без правки вёрстки: ссылки, контакты, имена файлов релиза.
 // Импортируется и на сервере при сборке, и в браузере, поэтому здесь только чистые данные.
 
-export const REPO = 'BlazeStudio/HH-Auto-Response';
+export const REPO = 'BlazeStudio/Job-Auto-Response';
 const repoUrl = `https://github.com/${REPO}`;
 
 export const links = {
@@ -39,9 +39,9 @@ export const nav = [
 ];
 
 // Версия на случай, если GitHub API недоступен при сборке.
-export const fallbackVersion = '1.1.1-beta';
+export const fallbackVersion = '1.1.6-beta';
 
-// Имена архивов задаёт .github/workflows/build.yml: HH-Auto-Response-<версия>-<суффикс>.
+// Имена архивов задаёт .github/workflows/build.yml: Job-Auto-Response-<версия>-<суффикс>.
 export const assetSuffix = {
   windows: 'windows.zip',
   'macos-arm64': 'macos-arm64.zip',
@@ -52,7 +52,7 @@ export const assetSuffix = {
 export type AssetKey = keyof typeof assetSuffix;
 
 export const assetName = (version: string, key: AssetKey) =>
-  `HH-Auto-Response-${version}-${assetSuffix[key]}`;
+  `Job-Auto-Response-${version}-${assetSuffix[key]}`;
 
 export const assetUrl = (version: string, key: AssetKey) =>
   `${repoUrl}/releases/download/${version}/${assetName(version, key)}`;
