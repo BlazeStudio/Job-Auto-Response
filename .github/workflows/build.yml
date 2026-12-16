@@ -86,8 +86,9 @@ jobs:
 
   release:
     name: Архивы → релиз
-    # !cancelled(): не нашлось машины для macOS Intel (так было с 1.1.6-beta) — остальные архивы всё равно выкладываем
-    if: ${{ !cancelled() && github.event_name == 'release' }}
+    # always(): GitHub иногда не выделяет машину macOS (задание «cancelled»), и выкладка без этого пропускалась целиком,
+    # как дважды было с 1.1.6-beta. Чего не хватает, решает первая проверка ниже
+    if: ${{ always() && github.event_name == 'release' }}
     needs: build
     runs-on: ubuntu-latest
     steps:
@@ -100,15 +101,17 @@ jobs:
         working-directory: dist
         run: |
           ls -la
-          for system in windows.zip macos-arm64.zip linux-x86_64.tar.gz; do
+          for system in windows.zip linux-x86_64.tar.gz; do
             if [ ! -f "Job-Auto-Response-$system" ]; then
               echo "::error::Нет архива Job-Auto-Response-$system — в релиз ничего не выложено"
               exit 1
             fi
           done
-          if [ ! -f Job-Auto-Response-macos-x86_64.zip ]; then
-            echo "::warning::Архива для macOS Intel нет. Нажмите Re-run failed jobs, чтобы собрать и добавить его"
-          fi
+          for system in macos-arm64.zip macos-x86_64.zip; do
+            if [ ! -f "Job-Auto-Response-$system" ]; then
+              echo "::warning::Нет архива Job-Auto-Response-$system. Нажмите Re-run failed jobs, чтобы собрать и добавить его"
+            fi
+          done
 
       - name: Версия в именах файлов и контрольные суммы
         working-directory: dist
