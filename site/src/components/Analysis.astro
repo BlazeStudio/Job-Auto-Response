@@ -10,9 +10,9 @@ const bars = [
 
 const todo = [
   { level: 'Важно', tag: 'tag-warn', text: 'Перенесите в «Ключевые навыки» то, что уже есть в опыте: Apache Kafka (19%), CI/CD (14%), Asyncio (8%).' },
-  { level: 'Полезно', tag: 'tag-hh', text: 'Чаще всего из того, чего нет в резюме, просят RabbitMQ (13% вакансий) и Kubernetes (12%).' },
-  { level: 'Полезно', tag: 'tag-hh', text: '«Обо мне» всего 178 символов. Лучше 3–5 предложений: кто вы, в чём сильны, чем полезны.' },
-  { level: 'Мелочь', tag: 'tag-mute', text: 'Часто просят «Работу в команде». Если это про вас, добавьте в навыки: hh учитывает их в совпадении.' },
+  { level: 'Полезно', tag: 'tag-brand', text: 'Чаще всего из того, чего нет в резюме, просят RabbitMQ (13% вакансий) и Kubernetes (12%).' },
+  { level: 'Полезно', tag: 'tag-brand', text: '«Обо мне» всего 178 символов. Лучше 3–5 предложений: кто вы, в чём сильны, чем полезны.' },
+  { level: 'Мелочь', tag: 'tag-mute', text: 'Часто просят «Работу в команде». Если это про вас, добавьте в навыки: сайт учитывает их в совпадении.' },
 ];
 
 const skills = [
@@ -24,7 +24,7 @@ const skills = [
 
 const funnel = [
   { label: 'Письмо нейросетью', sent: 612, invited: 41 },
-  { label: 'Кнопка hh', sent: 430, invited: 22 },
+  { label: 'Кнопка сайта', sent: 430, invited: 22 },
   { label: 'Свой шаблон', sent: 254, invited: 7 },
 ];
 const funnelMax = 8; // процентов приглашений: правый край шкалы
@@ -36,7 +36,7 @@ const percent = (row: { sent: number; invited: number }) => (row.invited / row.s
     <div class="reveal relative overflow-hidden rounded-xl border border-line bg-ink-900">
       <div
         class="pointer-events-none absolute inset-x-0 top-0 h-96"
-        style="background: radial-gradient(48rem 20rem at 85% -10%, color-mix(in srgb, var(--color-ai) var(--glow-strong), transparent), transparent 70%), radial-gradient(36rem 16rem at 5% -10%, color-mix(in srgb, var(--color-hh) var(--glow), transparent), transparent 70%)"
+        style="background: radial-gradient(48rem 20rem at 85% -10%, color-mix(in srgb, var(--color-ai) var(--glow-strong), transparent), transparent 70%), radial-gradient(36rem 16rem at 5% -10%, color-mix(in srgb, var(--color-brand) var(--glow), transparent), transparent 70%)"
         aria-hidden="true"
       >
       </div>
@@ -122,7 +122,7 @@ const percent = (row: { sent: number; invited: number }) => (row.invited / row.s
                     </span>
                     <span class="flex shrink-0 items-baseline gap-2 font-mono text-xs">
                       <span class="text-fg-3" title="Насколько больше платят там, где просят этот навык">{skill.salary}</span>
-                      <span class="text-hh tabular-nums" data-skill-gain>+{skill.gain}</span>
+                      <span class="text-brand tabular-nums" data-skill-gain>+{skill.gain}</span>
                     </span>
                   </button>
                 ))
@@ -147,7 +147,7 @@ const percent = (row: { sent: number; invited: number }) => (row.invited / row.s
                       <span class="font-medium tabular-nums">{percent(row).toFixed(1).replace('.', ',')}</span>
                     </div>
                     <div class="bar-track mt-1.5">
-                      <span class="bar-fill" style={`--v: ${(percent(row) / funnelMax) * 100}%; --bar: var(--color-hh)`} />
+                      <span class="bar-fill" style={`--v: ${(percent(row) / funnelMax) * 100}%; --bar: var(--color-brand)`} />
                     </div>
                     <p class="mt-1 text-xs text-fg-3 tabular-nums">{row.sent} откликов, приглашений: {row.invited}</p>
                   </div>

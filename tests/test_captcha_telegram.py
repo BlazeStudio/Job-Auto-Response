@@ -1,5 +1,5 @@
 """Капча в Telegram (web/captcha.py) и вызовы Bot API (core/notify.py) — без сети: urlopen подменён.
-Весь путь с браузером и формой капчи — tests/e2e_mock_hh.py, часть captcha_telegram."""
+Весь путь с браузером и формой капчи — tests/e2e_mock.py, часть captcha_telegram."""
 
 from __future__ import annotations
 
@@ -14,9 +14,9 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from hh_auto.core import notify  # noqa: E402
-from hh_auto.core.config import Config  # noqa: E402
-from hh_auto.web import captcha  # noqa: E402
+from job_auto.core import notify  # noqa: E402
+from job_auto.core.config import Config  # noqa: E402
+from job_auto.web import captcha  # noqa: E402
 
 
 class _Response(io.BytesIO):
@@ -171,7 +171,7 @@ class FindChatTest(unittest.TestCase):
         def call(_token, method, params=None, _files=None, timeout=20):
             seen.append((method, dict(params or {})))
             if method == "getMe":
-                return {"username": "my_hh_bot"}
+                return {"username": "my_job_bot"}
             if method == "getWebhookInfo":
                 return {"url": webhook}
             return updates.pop(0) if updates else []
@@ -192,8 +192,8 @@ class FindChatTest(unittest.TestCase):
         waited = []
         with mock.patch.object(notify, "telegram_call", call):
             found = notify.find_chat("1:a", "482913", wait=5, waiting=waited.append)
-        self.assertEqual(found, {"id": "587", "title": "Антон (@anton)", "bot": "my_hh_bot"})
-        self.assertEqual(waited, ["my_hh_bot"])  # окно открыло ссылку на этого бота
+        self.assertEqual(found, {"id": "587", "title": "Антон (@anton)", "bot": "my_job_bot"})
+        self.assertEqual(waited, ["my_job_bot"])  # окно открыло ссылку на этого бота
 
     def test_code_sent_by_hand(self):
         call, _seen = self.bot([[{"update_id": 1, "message": {"chat": {"id": 42}, "text": " 482913 "}}]])
@@ -203,7 +203,7 @@ class FindChatTest(unittest.TestCase):
     def test_code_and_link(self):
         code = notify.chat_code()
         self.assertTrue(code.isdigit() and len(code) == 6)
-        self.assertEqual(notify.chat_link("my_hh_bot", code), f"https://t.me/my_hh_bot?start={code}")
+        self.assertEqual(notify.chat_link("my_job_bot", code), f"https://t.me/my_job_bot?start={code}")
         self.assertTrue(notify.has_code(f"/start {code}", code))
         self.assertFalse(notify.has_code(f"/start {code}1", code))
         self.assertFalse(notify.has_code("/start", code))
@@ -213,7 +213,7 @@ class FindChatTest(unittest.TestCase):
         with mock.patch.object(notify, "telegram_call", call), mock.patch.object(notify.time, "monotonic",
                                                                                 side_effect=[0, 0, 1, 1, 99, 99]):
             found = notify.find_chat("1:a", "482913", wait=5)
-        self.assertEqual(found, {"bot": "my_hh_bot"})
+        self.assertEqual(found, {"bot": "my_job_bot"})
         polls = [params for method, params in seen if method == "getUpdates"]
         self.assertGreaterEqual(len(polls), 2)
         self.assertEqual(polls[1]["offset"], 4)  # прочитанное не перечитываем

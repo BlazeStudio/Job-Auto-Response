@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Команды контейнера:
-#   login              открыть браузер для первого входа в hh (смотреть по VNC через SSH-туннель)
+#   login              открыть браузер для первого входа на сайт (смотреть по VNC через SSH-туннель)
 #   responses [опции]  один запуск откликов (опции как у scripts/responses.py: --dry-run, --limit 5 …)
 #   chats [опции]      один запуск чатов (опции как у scripts/chats.py)
 #   raise [--force]    поднять резюме в поиске, если пора ([raising] в config.toml)
@@ -10,7 +10,7 @@
 #   любая другая команда выполняется как есть (например, bash)
 set -euo pipefail
 
-DATA="${HH_AUTO_HOME:-/data}"
+DATA="${JOB_AUTO_HOME:-/data}"
 mkdir -p "$DATA"
 if [ ! -f "$DATA/config.toml" ]; then
   # Первый запуск: конфиг из примера, браузер — встроенный Chromium с окном (окно видно только по VNC)

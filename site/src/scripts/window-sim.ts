@@ -44,7 +44,7 @@ const vacancies: Vacancy[] = [
     title: 'Middle Python Developer',
     company: 'АО «Демо Лаб»',
     steps: [
-      { text: 'реакция hh: вопросы работодателя', seconds: 8 },
+      { text: 'реакция сайта: вопросы работодателя', seconds: 8 },
       { text: '… ИИ заполняет анкету (4 вопр.)', tone: 'l-ai', seconds: 2 },
       { text: SENT_WITH_FORM, tone: 'l-ok', seconds: 38, effect: 'letter' },
     ],
@@ -53,7 +53,7 @@ const vacancies: Vacancy[] = [
     title: 'Backend-разработчик в продуктовую команду',
     company: 'ООО «Тест Системс»',
     steps: [
-      { text: 'реакция hh: вакансия в другом регионе, работа удалённая, соглашаюсь', seconds: 7 },
+      { text: 'реакция сайта: вакансия в другом регионе, работа удалённая, соглашаюсь', seconds: 7 },
       { text: SENT_WITH_LETTER, tone: 'l-ok', seconds: 6, effect: 'letter' },
     ],
   },

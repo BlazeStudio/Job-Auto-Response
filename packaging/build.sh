@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Сборка приложения под текущую систему: macOS, Linux или Windows (Git Bash).
 #   ./packaging/build.sh
-# Результат в dist/: HH-Auto-Response.app (macOS), HH-Auto-Response/HH-Auto-Response (Linux),
-# HH-Auto-Response/HH-Auto-Response.exe (Windows) и архив для передачи.
+# Результат в dist/: Job-Auto-Response.app (macOS), Job-Auto-Response/Job-Auto-Response (Linux),
+# Job-Auto-Response/Job-Auto-Response.exe (Windows) и архив для передачи.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PYTHONIOENCODING=utf-8

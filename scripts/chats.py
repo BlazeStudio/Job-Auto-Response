@@ -1,4 +1,4 @@
-"""Чаты hh: читает непрочитанные отказы, а если включён ИИ — отвечает на вопросы работодателей.
+"""Чаты сайта: читает непрочитанные отказы, а если включён ИИ — отвечает на вопросы работодателей.
 
     python scripts/chats.py              открыть непрочитанные чаты с отказом и ответить на анкеты
     python scripts/chats.py --dry-run    только показать, что было бы сделано
@@ -14,19 +14,19 @@ import argparse
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет hh_auto лежит в папке проекта
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет job_auto лежит в папке проекта
 
-from hh_auto.app import run_chats  # noqa: E402
-from hh_auto.hh.chats import ChatStats  # noqa: E402
-from hh_auto.core.config import ConfigError, load_config  # noqa: E402
-from hh_auto.core.logger import log, setup_logging  # noqa: E402
-from hh_auto.core.paths import app_root  # noqa: E402
+from job_auto.app import run_chats  # noqa: E402
+from job_auto.board.chats import ChatStats  # noqa: E402
+from job_auto.core.config import ConfigError, load_config  # noqa: E402
+from job_auto.core.logger import log, setup_logging  # noqa: E402
+from job_auto.core.paths import app_root  # noqa: E402
 
-ROOT = app_root()  # hh-data/ в папке проекта или HH_AUTO_HOME
+ROOT = app_root()  # app-data/ в папке проекта или JOB_AUTO_HOME
 
 
 def parse_args() -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Открыть непрочитанные чаты hh с отказами")
+    p = argparse.ArgumentParser(description="Открыть непрочитанные чаты сайта с отказами")
     p.add_argument("--config", type=Path, default=ROOT / "config.toml", help="путь к config.toml")
     p.add_argument("--dry-run", action="store_true", help="только показать чаты, не открывая их")
     p.add_argument("--only-rejections", action="store_true",
@@ -39,7 +39,7 @@ def main() -> int:
     args = parse_args()
     log_path = setup_logging(ROOT / "logs", args.verbose, name="chats")
     log.info("═" * 60)
-    log.info("HH-Auto-Response: прочитать отказы в чатах")
+    log.info("Job-Auto-Response: прочитать отказы в чатах")
     log.info(f"подробный лог этого запуска: {log_path}")
     try:
         cfg = load_config(args.config)

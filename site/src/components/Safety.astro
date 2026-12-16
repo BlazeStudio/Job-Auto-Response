@@ -3,9 +3,9 @@ import Icon from './Icon.astro';
 import { sitePath } from '../config';
 
 const tree = [
-  { path: 'HH-Auto-Response/', note: 'папка данных на вашем диске', depth: 0 },
+  { path: 'Job-Auto-Response/', note: 'папка данных на вашем диске', depth: 0 },
   { path: 'config.toml', note: 'настройки', depth: 1 },
-  { path: 'browser-profile/', note: 'вход в hh', depth: 1 },
+  { path: 'browser-profile/', note: 'вход на сайт', depth: 1 },
   { path: 'logs/', note: 'журналы и отчёт Excel', depth: 1 },
   { path: 'data/', note: 'история откликов, числа', depth: 1 },
 ];
@@ -16,7 +16,7 @@ const pace = [
   { time: '14:04:51', text: '✓ отклик отправлен', kind: 'l-ok' },
   { time: '14:05:12', text: '! Нужна капча. Решите её в окне браузера', kind: 'l-skip' },
   { time: '14:06:40', text: 'капча решена, повторяю ту же вакансию', kind: '' },
-  { time: '19:32:08', text: 'hh сообщил о лимите, останавливаюсь', kind: 'l-skip' },
+  { time: '19:32:08', text: 'Сайт сообщил о лимите, останавливаюсь', kind: 'l-skip' },
 ];
 ---
 
@@ -34,7 +34,7 @@ const pace = [
           <ul class="list-check mt-5">
             <li>
               <Icon name="check" class="size-4 text-ok" />
-              <span><b>Пароль программе не нужен.</b> В hh вы входите сами, сессия хранится в профиле браузера.</span>
+              <span><b>Пароль программе не нужен.</b> На сайт вакансий вы входите сами, сессия хранится в профиле браузера.</span>
             </li>
             <li>
               <Icon name="check" class="size-4 text-ok" />
@@ -68,7 +68,7 @@ const pace = [
             </li>
             <li>
               <Icon name="check" class="size-4 text-ok" />
-              <span><b>Остановка на лимите.</b> У hh это около 200 откликов в сутки.</span>
+              <span><b>Остановка на лимите.</b> У сайта это около 200 откликов в сутки.</span>
             </li>
             <li>
               <Icon name="check" class="size-4 text-ok" />
@@ -98,7 +98,7 @@ const pace = [
           <h3 class="h3">Законно, но решение за вами</h3>
           <p class="body-sm mt-1.5 max-w-3xl">
             Программа нажимает те же кнопки, что и вы, в вашем аккаунте, ничего не взламывая. При этом соглашение
-            hh.ru может ограничивать автоматизацию, и в худшем случае аккаунт ограничат или заблокируют. Прочитайте его
+            сайта вакансий может ограничивать автоматизацию, и в худшем случае аккаунт ограничат или заблокируют. Прочитайте его
             и откликайтесь только на то, что вам правда подходит.
           </p>
         </div>

@@ -1,5 +1,5 @@
-# Проверки на всех системах: юнит-тесты, весь путь программы на макете hh и окно приложения.
-# Сеть не нужна: hh и нейросеть подменены (tests/mock_hh.py), настоящих откликов нет.
+# Проверки на всех системах: юнит-тесты, весь путь программы на макете сайта и окно приложения.
+# Сеть не нужна: сайт и нейросеть подменены (tests/mock_site.py), настоящих откликов нет.
 # Сам не запускается: автоматически работают только «Сайт» (push в main) и «Сборка» (новый релиз).
 # Запуск вручную: Actions → «Проверки» → Run workflow → нужная ветка.
 name: Проверки
@@ -42,7 +42,7 @@ jobs:
       - name: Библиотеки
         run: python -m pip install -r requirements.txt
 
-      - name: Браузер для макета hh
+      - name: Браузер для макета сайта
         shell: bash
         run: |
           if [ "$RUNNER_OS" = Linux ]; then python -m playwright install --with-deps chromium
@@ -51,11 +51,11 @@ jobs:
       - name: Компиляция и юнит-тесты
         shell: bash
         run: |
-          python -m compileall -q hh_auto scripts tests
+          python -m compileall -q job_auto scripts tests
           python -m unittest discover -s tests
 
-      - name: Весь путь на макете hh
-        run: python tests/e2e_mock_hh.py
+      - name: Весь путь на макете сайта
+        run: python tests/e2e_mock.py
 
       - name: Окно приложения
         shell: bash

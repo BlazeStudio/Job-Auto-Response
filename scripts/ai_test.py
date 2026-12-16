@@ -1,11 +1,11 @@
-"""Песочница ИИ: проверить ответы нейросети на анкеты, ничего не отправляя в hh.
+"""Песочница ИИ: проверить ответы нейросети на анкеты, ничего не отправляя на сайт.
 
     python scripts/ai_test.py                  диалог: вы пишете за работодателя, ИИ отвечает
     python scripts/ai_test.py --demo           прогнать готовую анкету из примеров
     python scripts/ai_test.py --show-prompt    показать, что получает нейросеть, и выйти
     python scripts/ai_test.py --form           как ИИ заполнит пример анкеты при отклике (текст + варианты)
     python scripts/ai_test.py --letter         какое сопроводительное письмо ИИ напишет к примеру вакансии
-    python scripts/ai_test.py --fetch-resume   сначала загрузить свежее резюме с hh (откроется браузер)
+    python scripts/ai_test.py --fetch-resume   сначала загрузить свежее резюме с сайта (откроется браузер)
 
 В диалоге:  текст — сообщение от «Робота-рекрутера»;  hr: текст — от живого HR;
             /prompt — что получает нейросеть;  /raw — показывать сырой ответ модели;
@@ -18,15 +18,15 @@ import argparse
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет hh_auto лежит в папке проекта
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет job_auto лежит в папке проекта
 
-from hh_auto.ai.client import AiError  # noqa: E402
-from hh_auto.ai.playground import (ROBOT, SAMPLE_FORM, SAMPLE_VACANCY, SAMPLES, Playground, Turn,  # noqa: E402
+from job_auto.ai.client import AiError  # noqa: E402
+from job_auto.ai.playground import (ROBOT, SAMPLE_FORM, SAMPLE_VACANCY, SAMPLES, Playground, Turn,  # noqa: E402
                                    fill_sample_form, write_sample_letter)
-from hh_auto.core.config import ConfigError, load_config  # noqa: E402
-from hh_auto.core.paths import app_root  # noqa: E402
+from job_auto.core.config import ConfigError, load_config  # noqa: E402
+from job_auto.core.paths import app_root  # noqa: E402
 
-ROOT = app_root()  # hh-data/ в папке проекта или HH_AUTO_HOME: тот же config.toml, что у откликов
+ROOT = app_root()  # app-data/ в папке проекта или JOB_AUTO_HOME: тот же config.toml, что у откликов
 
 
 def show(turn: Turn, raw: bool) -> None:
@@ -52,7 +52,7 @@ def main() -> int:
     p.add_argument("--config", type=Path, default=ROOT / "config.toml")
     p.add_argument("--demo", action="store_true", help="прогнать готовые примеры сообщений")
     p.add_argument("--show-prompt", action="store_true", help="показать, что получает нейросеть, и выйти")
-    p.add_argument("--fetch-resume", action="store_true", help="загрузить свежее резюме с hh")
+    p.add_argument("--fetch-resume", action="store_true", help="загрузить свежее резюме с сайта")
     p.add_argument("--form", action="store_true", help="заполнить пример анкеты при отклике")
     p.add_argument("--letter", action="store_true", help="написать письмо к примеру вакансии")
     p.add_argument("--raw", action="store_true", help="показывать сырой ответ модели")
@@ -64,8 +64,8 @@ def main() -> int:
         print(f"Ошибка конфигурации: {e}")
         return 2
     if args.fetch_resume:
-        from hh_auto.app import fetch_resume
-        from hh_auto.core.logger import setup_logging
+        from job_auto.app import fetch_resume
+        from job_auto.core.logger import setup_logging
 
         log_path = setup_logging(ROOT / "logs", name="resume")
         if fetch_resume(cfg, ROOT, log_path) != 0:
@@ -77,7 +77,7 @@ def main() -> int:
         print(f"Нейросеть недоступна: {e}")
         return 1
     print("═" * 70)
-    print("Песочница ИИ — в hh ничего не отправляется")
+    print("Песочница ИИ — на сайт ничего не отправляется")
     for line in pg.describe():
         print("  " + line)
     print("═" * 70)

@@ -16,13 +16,13 @@ const segments = Array.from({ length: 25 }, (_, index) => (index + 1) * 4 <= sen
 
 const responseLog = [
   { time: '14:03:30', text: '[стр. 3, 5/20] ▶ «Senior Python Engineer» — ООО «Тест Системс»' },
-  { time: '14:03:39', text: 'реакция hh: вопросы работодателя' },
+  { time: '14:03:39', text: 'реакция сайта: вопросы работодателя' },
   { time: '14:03:39', text: '… ИИ заполняет анкету (3 вопр.)', kind: 'l-ai' },
   { time: '14:04:24', text: '✓ ОТКЛИК ОТПРАВЛЕН с ответами ИИ на анкету и письмом', kind: 'l-ok' },
   { time: '14:04:33', text: '[стр. 3, 6/20] ▶ «Преподаватель Python» — ООО «Учебный Центр»' },
   { time: '14:04:33', text: 'пропущена: в названии «преподаватель»', kind: 'l-skip' },
   { time: '14:04:42', text: '[стр. 3, 7/20] ▶ «Backend Developer (Python)» — АО «Демо Лаб»' },
-  { time: '14:04:47', text: 'реакция hh: вакансия в другом регионе, работа удалённая, соглашаюсь' },
+  { time: '14:04:47', text: 'реакция сайта: вакансия в другом регионе, работа удалённая, соглашаюсь' },
   { time: '14:04:51', text: '✓ ОТКЛИК ОТПРАВЛЕН с сопроводительным письмом', kind: 'l-ok' },
 ];
 
@@ -50,7 +50,7 @@ const resumeBars = [
     <div class="flex items-center justify-between gap-3 border-b border-line px-4 py-2.5">
       <div class="flex min-w-0 items-center gap-2.5">
         <img src={sitePath('/logo.png')} width="20" height="20" alt="" class="size-5 rounded-md" />
-        <span class="truncate text-[0.8125rem] font-medium">HH-Auto-Response</span>
+        <span class="truncate text-[0.8125rem] font-medium">Job-Auto-Response</span>
         <span class="hidden font-mono text-xs text-fg-3 sm:inline" data-version>{version}</span>
       </div>
     </div>
@@ -95,7 +95,7 @@ const resumeBars = [
                 Отправлено <span class="inline-block text-ok tabular-nums" data-sent>{sent}</span> <span data-sent-word>отклика</span>
               </p>
               <p class="mt-1 text-[0.8125rem] text-fg-3">
-                этот запуск: <span class="tabular-nums" data-sent-run>{sent}</span> из 100, лимит hh около 200 в сутки
+                этот запуск: <span class="tabular-nums" data-sent-run>{sent}</span> из 100, лимит сайта около 200 в сутки
               </p>
             </div>
             <div class="flex items-center gap-3">
@@ -117,7 +117,7 @@ const resumeBars = [
           <dl class="grid grid-cols-3 gap-2.5">
             <div class="stat-tile">
               <dt>С письмом</dt>
-              <dd class="text-hh" data-sim-letter>40</dd>
+              <dd class="text-brand" data-sim-letter>40</dd>
             </div>
             <div class="stat-tile">
               <dt>Пропущено</dt>

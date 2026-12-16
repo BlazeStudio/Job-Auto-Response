@@ -23,7 +23,7 @@ import threading
 import time
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет hh_auto лежит в папке проекта
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет job_auto лежит в папке проекта
 
 for stream in (sys.stdout, sys.stderr):  # кириллица в консоли Windows
     if hasattr(stream, "reconfigure"):
@@ -31,10 +31,10 @@ for stream in (sys.stdout, sys.stderr):  # кириллица в консоли 
 
 from playwright.sync_api import sync_playwright  # noqa: E402
 
-from hh_auto.core import control  # noqa: E402
-from hh_auto.core.config import Config  # noqa: E402
-from hh_auto.core.logger import log  # noqa: E402
-from hh_auto.web import browser, window as browser_window  # noqa: E402
+from job_auto.core import control  # noqa: E402
+from job_auto.core.config import Config  # noqa: E402
+from job_auto.core.logger import log  # noqa: E402
+from job_auto.web import browser, window as browser_window  # noqa: E402
 
 failures: list[str] = []
 
@@ -115,7 +115,7 @@ def main() -> int:
     log.addHandler(handler)
     log.setLevel(logging.DEBUG)
 
-    profile = Path(tempfile.mkdtemp(prefix="hh-window-"))
+    profile = Path(tempfile.mkdtemp(prefix="job-window-"))
     cfg = Config(search_url="")
     cfg.browser.channel, cfg.browser.headless, cfg.browser.hide_window = args.channel, False, True
     cfg.browser.profile_dir = str(profile)

@@ -13,12 +13,12 @@ import urllib.error
 from pathlib import Path
 from unittest import mock
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет hh_auto лежит в папке проекта
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет job_auto лежит в папке проекта
 
-from hh_auto.ai import client as ai  # noqa: E402
-from hh_auto.ai.client import (FREE_ROUTER, AiClient, AiError, explain_http_error,  # noqa: E402
+from job_auto.ai import client as ai  # noqa: E402
+from job_auto.ai.client import (FREE_ROUTER, AiClient, AiError, explain_http_error,  # noqa: E402
                                explain_network_error, service_message)
-from hh_auto.core.config import Ai  # noqa: E402
+from job_auto.core.config import Ai  # noqa: E402
 
 OPENROUTER = "https://openrouter.ai/api/v1"
 # Ответы из обращения пользователя
@@ -135,7 +135,7 @@ class CompleteTest(unittest.TestCase):
         self.assertEqual(len(calls), 2)
         headers = {k.lower(): v for k, v in calls[0].header_items()}
         self.assertEqual(headers["authorization"], "Bearer sk-or-test")  # пробелы вокруг ключа не мешают
-        self.assertTrue(headers["user-agent"].startswith("HH-Auto-Response/"))
+        self.assertTrue(headers["user-agent"].startswith("Job-Auto-Response/"))
 
     def test_cut_twice_explains(self):
         with mock.patch.object(ai, "_read_interruptible", side_effect=SSL_EOF), \

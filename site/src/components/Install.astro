@@ -51,7 +51,7 @@ const linuxFile = assetName(version, 'linux');
             <li>
               <p class="font-medium">Распакуйте и запустите</p>
               <p class="body-sm mt-1">
-                Подойдёт любая своя папка, например «Документы». Запускайте <code class="inline-code">HH-Auto-Response.exe</code>,
+                Подойдёт любая своя папка, например «Документы». Запускайте <code class="inline-code">Job-Auto-Response.exe</code>,
                 папка <code class="inline-code">_internal</code> должна лежать рядом. В Program Files лучше не класть: туда не сможет записаться обновление.
               </p>
             </li>
@@ -71,7 +71,7 @@ const linuxFile = assetName(version, 'linux');
           lines={[
             { cmd: `curl.exe -LO ${assetLatestUrl(version, 'windows')}` },
             { cmd: `Expand-Archive .\\${winFile} "$HOME\\Documents"` },
-            { cmd: `& "$HOME\\Documents\\HH-Auto-Response\\HH-Auto-Response.exe"` },
+            { cmd: `& "$HOME\\Documents\\Job-Auto-Response\\Job-Auto-Response.exe"` },
           ]}
         />
       </div>
@@ -93,7 +93,7 @@ const linuxFile = assetName(version, 'linux');
             </li>
             <li>
               <p class="font-medium">Перенесите в «Программы»</p>
-              <p class="body-sm mt-1">Распакуйте архив и перетащите <code class="inline-code">HH-Auto-Response.app</code> в «Программы».</p>
+              <p class="body-sm mt-1">Распакуйте архив и перетащите <code class="inline-code">Job-Auto-Response.app</code> в «Программы».</p>
             </li>
             <li>
               <p class="font-medium">Откройте правой кнопкой</p>
@@ -109,7 +109,7 @@ const linuxFile = assetName(version, 'linux');
           lines={[
             { cmd: `curl -LO ${assetLatestUrl(version, 'macos-arm64')}` },
             { cmd: `unzip ${macFile}` },
-            { cmd: 'mv HH-Auto-Response.app /Applications/' },
+            { cmd: 'mv Job-Auto-Response.app /Applications/' },
           ]}
         />
       </div>
@@ -139,7 +139,7 @@ const linuxFile = assetName(version, 'linux');
           lines={[
             { cmd: `curl -LO ${assetLatestUrl(version, 'linux')}` },
             { cmd: `tar -xzf ${linuxFile}` },
-            { cmd: './HH-Auto-Response/HH-Auto-Response' },
+            { cmd: './Job-Auto-Response/Job-Auto-Response' },
           ]}
         />
       </div>
@@ -150,10 +150,10 @@ const linuxFile = assetName(version, 'linux');
           <ol class="steps">
             <li>
               <p class="font-medium">Соберите образ на сервере</p>
-              <p class="body-sm mt-1">Нужны Docker и Docker Compose. Сервер должен быть в России: hh.ru работает только оттуда.</p>
+              <p class="body-sm mt-1">Нужны Docker и Docker Compose. Сервер должен быть в России: сайт вакансий работает только оттуда.</p>
             </li>
             <li>
-              <p class="font-medium">Один раз войдите в hh</p>
+              <p class="font-medium">Один раз войдите на сайт вакансий</p>
               <p class="body-sm mt-1">
                 Браузер запустится на виртуальном экране. Его видно по VNC через SSH-туннель, наружу порт не открыт.
                 Подключитесь клиентом к <code class="inline-code">localhost:5900</code> и войдите как обычно.
@@ -162,7 +162,7 @@ const linuxFile = assetName(version, 'linux');
             <li>
               <p class="font-medium">Проверьте и запустите</p>
               <p class="body-sm mt-1">
-                Ссылка поиска и нейросеть настраиваются в <code class="inline-code">hh-data/config.toml</code>. Дальше контейнер
+                Ссылка поиска и нейросеть настраиваются в <code class="inline-code">app-data/config.toml</code>. Дальше контейнер
                 работает сам: отклики, чаты, пауза на 6 часов и всё сначала.
               </p>
             </li>
@@ -174,13 +174,13 @@ const linuxFile = assetName(version, 'linux');
         <Terminal
           title="сервер"
           lines={[
-            { cmd: 'git clone https://github.com/BlazeStudio/hh-auto-response.git' },
-            { cmd: 'cd hh-auto-response/docker && docker compose build' },
-            { cmd: 'docker compose run --rm --service-ports hh login' },
+            { cmd: 'git clone https://github.com/BlazeStudio/Job-Auto-Response.git' },
+            { cmd: 'cd Job-Auto-Response/docker && docker compose build' },
+            { cmd: 'docker compose run --rm --service-ports app login' },
             { note: 'туннель на своём компьютере, в отдельном окне' },
             { cmd: 'ssh -L 5900:127.0.0.1:5900 user@ваш-сервер' },
             { note: 'пробный прогон, затем постоянная работа' },
-            { cmd: 'docker compose run --rm hh responses --dry-run' },
+            { cmd: 'docker compose run --rm app responses --dry-run' },
             { cmd: 'docker compose up -d' },
           ]}
         />
@@ -192,11 +192,11 @@ const linuxFile = assetName(version, 'linux');
       <ol class="steps mt-6 md:grid-cols-3 md:gap-8">
         <li>
           <p class="font-medium">Покажите, что искать</p>
-          <p class="body-sm mt-1">Вставьте ссылку на «подходящие вакансии» из hh или просто впишите запрос.</p>
+          <p class="body-sm mt-1">Вставьте ссылку на «подходящие вакансии» или просто впишите запрос.</p>
         </li>
         <li>
           <p class="font-medium">Нажмите «Пробный прогон»</p>
-          <p class="body-sm mt-1">Войдите в hh сами. Программа покажет, на что откликнулась бы, и ничего не отправит.</p>
+          <p class="body-sm mt-1">Войдите на сайт вакансий сами. Программа покажет, на что откликнулась бы, и ничего не отправит.</p>
         </li>
         <li>
           <p class="font-medium">Всё устраивает? Нажмите «Начать»</p>

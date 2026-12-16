@@ -1,11 +1,11 @@
 """Окно программы целиком, как его открывает человек: все страницы и вкладки настроек, обе темы, мини-окно,
 окна сообщений, выделение и копирование текста, сочетания клавиш в русской раскладке, «Проверка ИИ», отклики
-и чаты из окна — на макете hh (tests/mock_hh.py), без сети и без настоящих откликов.
+и чаты из окна — на макете сайта (tests/mock_site.py), без сети и без настоящих откликов.
 
     python tests/smoke_gui.py
 
-Нужен экран (на Linux без него — xvfb-run -a python tests/smoke_gui.py) и браузер, как для e2e_mock_hh.py.
-Данные — во временной папке: ваши настройки и вход в hh не трогаются. Отчёт — строками ok/BAD, код возврата 1,
+Нужен экран (на Linux без него — xvfb-run -a python tests/smoke_gui.py) и браузер, как для e2e_mock.py.
+Данные — во временной папке: ваши настройки и вход на сайт не трогаются. Отчёт — строками ok/BAD, код возврата 1,
 если что-то не так или в окне случилась ошибка.
 """
 
@@ -20,17 +20,17 @@ import traceback
 from pathlib import Path
 from types import SimpleNamespace
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет hh_auto лежит в папке проекта
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет job_auto лежит в папке проекта
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 for stream in (sys.stdout, sys.stderr):  # кириллица в консоли Windows
     if hasattr(stream, "reconfigure"):
         stream.reconfigure(encoding="utf-8", errors="replace")
 
-HOME = Path(tempfile.mkdtemp(prefix="hh-gui-"))
-os.environ["HH_AUTO_HOME"] = str(HOME)
+HOME = Path(tempfile.mkdtemp(prefix="job-gui-"))
+os.environ["JOB_AUTO_HOME"] = str(HOME)
 
-from mock_hh import RESUME_TEXT, FakeLlm, MockHh, use_mock, write_config  # noqa: E402
+from mock_site import RESUME_TEXT, FakeLlm, MockSite, use_mock, write_config  # noqa: E402
 
 LLM = FakeLlm()
 write_config(HOME / "config.toml", LLM.url)
@@ -38,12 +38,13 @@ write_config(HOME / "config.toml", LLM.url)
 (HOME / "data" / "resume.txt").write_text(f"Проживает: Москва\n{RESUME_TEXT}", encoding="utf-8")
 # «Показывать уведомление по итогам?» спрашивается после первого запуска — проверяем его отдельно (part_runs)
 (HOME / "app_prefs.json").write_text('{"check_updates": false}', encoding="utf-8")
-MOCK = MockHh()
+MOCK = MockSite()
 use_mock(MOCK)
 
-from hh_auto.core.config import load_config  # noqa: E402
-from hh_auto.ui import dialogs, gui  # noqa: E402
-from hh_auto.ui import widgets as W  # noqa: E402
+from job_auto.core.site import SITE_URL  # noqa: E402
+from job_auto.core.config import load_config  # noqa: E402
+from job_auto.ui import dialogs, gui  # noqa: E402
+from job_auto.ui import widgets as W  # noqa: E402
 
 results: list[str] = []
 errors: list[str] = []
@@ -126,7 +127,7 @@ def part_settings_save() -> None:
     app.show_page("settings")
     pump(0.3)
     kind, entry = settings.widgets[("", "search_url")]
-    url = "https://hh.ru/search/vacancy?resume=0123456789abcdef0123&from=resumelist"
+    url = f"{SITE_URL}/search/vacancy?resume=0123456789abcdef0123&from=resumelist"
     entry.delete(0, "end")
     app.clipboard_clear()
     app.clipboard_append(url)
@@ -149,16 +150,16 @@ def part_settings_save() -> None:
 
 
 def part_resumes_settings() -> None:
-    """«Несколько резюме»: находится поиском; «Подставить мои резюме с hh» (браузер подменён: список уже прочитан)
+    """«Несколько резюме»: находится поиском; «Подставить мои резюме с сайта» (браузер подменён: список уже прочитан)
     дописывает в правила только недостающие резюме; включить без слов нельзя, со словами — сохраняется."""
-    from hh_auto.hh import resumes
+    from job_auto.board import resumes
 
     settings = app.pages["settings"]
     app.show_page("settings")
     settings.show_tab("Поиск")
     pump(0.3)
     found = [entry["title"] for entry in settings.find("несколько резюме")]
-    check("резюме: поиск находит раздел и кнопку", "Подставить мои резюме с hh" in found, found)
+    check("резюме: поиск находит раздел и кнопку", "Подставить мои резюме с сайта" in found, found)
     known = [resumes.MyResume("a1" * 19, "ИИ-инженер"), resumes.MyResume("b2" * 19, "Системный аналитик")]
     resumes.save_list(HOME, known)
     rules = settings.widgets[("resumes", "rules")][1]
@@ -204,7 +205,7 @@ def part_resumes_settings() -> None:
 def part_chat_id() -> None:
     """«Узнать chat id»: человек пишет боту — chat id вписывается сам, бот шлёт проверочное сообщение.
     Telegram подменён, наружу ничего не уходит."""
-    from hh_auto.core import notify
+    from job_auto.core import notify
 
     settings = app.pages["settings"]
     app.show_page("settings")
@@ -218,8 +219,8 @@ def part_chat_id() -> None:
 
     def find(token, code, wait, waiting):
         codes.append(code)
-        waiting("my_hh_bot")  # окно открывает чат с ботом по ссылке с кодом
-        return {"id": "587129", "title": "Антон", "bot": "my_hh_bot"}
+        waiting("my_job_bot")  # окно открывает чат с ботом по ссылке с кодом
+        return {"id": "587129", "title": "Антон", "bot": "my_job_bot"}
 
     real = notify.find_chat, notify.telegram_send, gui.webbrowser.open
     notify.find_chat, notify.telegram_send = find, lambda *args, **_kw: sent.append(args)
@@ -235,7 +236,7 @@ def part_chat_id() -> None:
         settings._set_value("notify", "telegram_chat_id", "")
     check("«Узнать chat id»: вписан в поле", done, chat.get())
     check("«Узнать chat id»: открыт чат с ботом по ссылке с кодом",
-          bool(codes) and opened == [f"https://t.me/my_hh_bot?start={codes[0]}"], opened)
+          bool(codes) and opened == [f"https://t.me/my_job_bot?start={codes[0]}"], opened)
     check("«Узнать chat id»: бот прислал проверочное сообщение",
           len(sent) == 1 and sent[0][2]["chat_id"] == "587129", sent)
 
@@ -377,7 +378,7 @@ def part_themes_and_mini() -> None:
 def part_tray() -> None:
     """Значок в трее (у часов, в строке меню, в области уведомлений): свернули окно — оно в трее; щелчок по
     значку — снова на экране. Linux без области уведомлений (xvfb в проверках) — трея нет, всё как раньше."""
-    from hh_auto.ui import tray as tray_icon
+    from job_auto.ui import tray as tray_icon
 
     if not tray_icon.available():
         check("трей: здесь его нет (нет области уведомлений) — окно сворачивается как раньше", True)
@@ -413,8 +414,8 @@ def part_dialogs() -> None:
     choose_later(False)
     check("вопрос: «Нет»", dialogs.askyesno(gui.APP_NAME, "Проверка?", parent=app) is False)
     choose_later(True)
-    dialog_value = dialogs.askstring("Ссылка", "Вставьте ссылку", initial="https://hh.ru", parent=app)
-    check("ввод строки", dialog_value == "https://hh.ru", dialog_value)
+    dialog_value = dialogs.askstring("Ссылка", "Вставьте ссылку", initial=SITE_URL, parent=app)
+    check("ввод строки", dialog_value == SITE_URL, dialog_value)
 
 
 def part_runs() -> None:
@@ -458,7 +459,7 @@ def part_runs() -> None:
 
 def part_stop() -> None:
     """«Пауза», «Продолжить» и «Остановить» посреди откликов."""
-    from mock_hh import vacancy
+    from mock_site import vacancy
 
     MOCK.sent.clear()
     MOCK.pages = [[vacancy(900 + i, f"Python {i}", "modal") for i in range(12)]]
@@ -490,7 +491,7 @@ def part_stop() -> None:
 
 
 def control_paused_holding() -> bool:
-    from hh_auto.core import control
+    from job_auto.core import control
 
     return control.holding()
 

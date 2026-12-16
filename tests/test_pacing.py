@@ -1,4 +1,4 @@
-"""Серии откликов с перерывами после капчи (hh/pacing.py). Браузер и настоящие паузы не нужны.
+"""Серии откликов с перерывами после капчи (board/pacing.py). Браузер и настоящие паузы не нужны.
 
     python -m unittest discover -s tests
 """
@@ -13,11 +13,11 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет hh_auto лежит в папке проекта
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет job_auto лежит в папке проекта
 
-from hh_auto.core.config import Limits  # noqa: E402
-from hh_auto.hh import pacing  # noqa: E402
-from hh_auto.hh.pacing import MIN_SERIES, Pacer  # noqa: E402
+from job_auto.core.config import Limits  # noqa: E402
+from job_auto.board import pacing  # noqa: E402
+from job_auto.board.pacing import MIN_SERIES, Pacer  # noqa: E402
 
 
 class PacerTest(unittest.TestCase):
@@ -54,7 +54,7 @@ class PacerTest(unittest.TestCase):
     def test_captcha_sets_series_and_rests(self):
         pacer = self.pacer()
         self.respond(pacer, 5)
-        self.captchas += 1  # капча на 6-м отклике (hh его всё же принял)
+        self.captchas += 1  # капча на 6-м отклике (сайт его всё же принял)
         pacer.sent()
         self.assertTrue(pacer.rest_if_due())
         self.assertEqual(pacer.series, 5)

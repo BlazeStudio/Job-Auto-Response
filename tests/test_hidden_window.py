@@ -11,8 +11,8 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from hh_auto.core.config import Config  # noqa: E402
-from hh_auto.web import browser, window  # noqa: E402
+from job_auto.core.config import Config  # noqa: E402
+from job_auto.web import browser, window  # noqa: E402
 
 
 class FakeSession:
@@ -114,7 +114,7 @@ class CdpWindowTest(unittest.TestCase):
         self.assertEqual(self.session.state, "minimized")
         self.assertTrue(window.is_hidden())
         self.assertTrue(window._Cdp.checked)
-        self.assertIn(("Page.createIsolatedWorld", {"frameId": "F", "worldName": "hh-auto-window"}),
+        self.assertIn(("Page.createIsolatedWorld", {"frameId": "F", "worldName": "job-auto-window"}),
                       self.session.calls)
 
     def test_requests_from_app_thread_wait_for_pump(self):
@@ -148,7 +148,7 @@ class CdpWindowTest(unittest.TestCase):
     def test_sleeping_page_keeps_window_on_screen(self):
         self.session.visibility, self.session.frames = "hidden", 0
         self.assertTrue(window.bind(self.page))
-        with self.assertLogs("hh", level="WARNING"):
+        with self.assertLogs("job_auto", level="WARNING"):
             self.assertFalse(window.hide())
         self.assertEqual(self.session.state, "normal")
         self.assertIn("засыпает", window.kept_shown())
@@ -159,7 +159,7 @@ class CdpWindowTest(unittest.TestCase):
     def test_not_minimized_by_system_restores_for_sure(self):
         self.session.obey = False
         self.assertTrue(window.bind(self.page))
-        with self.assertLogs("hh", level="INFO") as logs:
+        with self.assertLogs("job_auto", level="INFO") as logs:
             self.assertFalse(window.hide())
         self.assertIn("не сворачивает", "\n".join(logs.output))
         # дважды просили свернуть, потом на весь экран и обратно — вдруг система свернула молча
@@ -169,7 +169,7 @@ class CdpWindowTest(unittest.TestCase):
     def test_later_check_needs_two_misses(self):
         self.bind_and_hide()
         self.session.frames = 0
-        with self.assertLogs("hh", level="DEBUG"):
+        with self.assertLogs("job_auto", level="DEBUG"):
             for misses in (1, 2):
                 window._Cdp.next_check = 0.0
                 window.pump(fresh=True)

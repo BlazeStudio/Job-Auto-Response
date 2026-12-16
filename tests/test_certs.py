@@ -11,9 +11,9 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет hh_auto лежит в папке проекта
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # пакет job_auto лежит в папке проекта
 
-from hh_auto.core.certs import ca_bundle  # noqa: E402
+from job_auto.core.certs import ca_bundle  # noqa: E402
 
 NOTHING = SimpleNamespace(cafile=None, capath=None)  # своего файла сертификатов у Python нет
 

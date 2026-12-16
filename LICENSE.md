@@ -1,4 +1,4 @@
-Required Notice: Copyright 2026 BlazeStudio (https://github.com/BlazeStudio/HH-Auto-Response)
+Required Notice: Copyright 2026 BlazeStudio (https://github.com/BlazeStudio/Job-Auto-Response)
 
 # PolyForm Noncommercial License 1.0.0
 

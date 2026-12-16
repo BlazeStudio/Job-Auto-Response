@@ -7,9 +7,10 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from hh_auto.ai.client import AiError, parse_resume_pick  # noqa: E402
-from hh_auto.core.config import Config, ConfigError, validate_config  # noqa: E402
-from hh_auto.hh.resumes import (MyResume, ResumePicker, find_resume, mentioned, parse_rules, resolve,  # noqa: E402
+from job_auto.ai.client import AiError, parse_resume_pick  # noqa: E402
+from job_auto.core.site import SITE_URL  # noqa: E402
+from job_auto.core.config import Config, ConfigError, validate_config  # noqa: E402
+from job_auto.board.resumes import (MyResume, ResumePicker, find_resume, mentioned, parse_rules, resolve,  # noqa: E402
                                 word_hits)
 
 AI = MyResume("07ebe173ff1169f66c0039ed1f614636577070", "AI/LLM-инженер · ML-инженер (LLM/RAG) · Python Backend (AI)")
@@ -54,8 +55,8 @@ class RulesTest(unittest.TestCase):
         self.assertEqual(rules[2].line, 4)
 
     def test_link_with_colon(self):
-        rules = parse_rules(f"https://hh.ru/resume/{SA.id}: аналитик; analyst")
-        self.assertEqual(rules[0].resume, f"https://hh.ru/resume/{SA.id}")
+        rules = parse_rules(f"{SITE_URL}/resume/{SA.id}: аналитик; analyst")
+        self.assertEqual(rules[0].resume, f"{SITE_URL}/resume/{SA.id}")
         self.assertEqual(rules[0].words, ["аналитик", "analyst"])
 
     def test_errors(self):
@@ -64,7 +65,7 @@ class RulesTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "ни одного слова"):
             parse_rules("ИИ:  ")
         with self.assertRaisesRegex(ValueError, "нужно"):
-            parse_rules(f"https://hh.ru/resume/{SA.id}")
+            parse_rules(f"{SITE_URL}/resume/{SA.id}")
 
     def test_validate_config(self):
         config = Config(search_url="")
@@ -105,7 +106,7 @@ class WordsTest(unittest.TestCase):
 class FindTest(unittest.TestCase):
     def test_part_link_and_words(self):
         self.assertEqual(find_resume("AI/LLM-инженер", MINE), [AI])
-        self.assertEqual(find_resume(f"https://hh.ru/resume/{SA.id}?hhtmFrom=x", MINE), [SA])
+        self.assertEqual(find_resume(f"{SITE_URL}/resume/{SA.id}?from=x", MINE), [SA])
         self.assertEqual(find_resume(SA.id, MINE), [SA])
         self.assertEqual(find_resume("python разработчик", MINE), [PY])  # дефис и скобки не важны
         self.assertEqual(find_resume("системный АНАЛИТИК", MINE), [SA])
@@ -133,7 +134,7 @@ class FindTest(unittest.TestCase):
         self.assertEqual([(r.id, r.words) for r in targets], [(SA.id, ["analyst", "аналит"])])
 
     def test_mentioned(self):
-        text = f"AI/LLM-инженер: ai\nhttps://hh.ru/resume/{SA.id}: \nPython Backend: x\nчто-то без двоеточия"
+        text = f"AI/LLM-инженер: ai\n{SITE_URL}/resume/{SA.id}: \nPython Backend: x\nчто-то без двоеточия"
         self.assertEqual(mentioned(text, MINE), {AI.id, SA.id})  # «Python Backend» — неоднозначно
 
 

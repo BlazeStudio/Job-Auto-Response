@@ -7,7 +7,7 @@ import { activateTab } from './tabs';
 
 type Os = 'windows' | 'macos' | 'linux';
 
-const CACHE_KEY = 'hh-auto:github';
+const CACHE_KEY = 'job-auto:github';
 const CACHE_TTL = 30 * 60 * 1000;
 
 interface Snapshot {

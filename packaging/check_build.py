@@ -18,7 +18,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-NAME = "HH-Auto-Response"
+NAME = "Job-Auto-Response"
 WAIT = 25
 
 
@@ -33,8 +33,8 @@ def app_path() -> Path:
 
 def run(app: Path, *args: str, wait: float) -> tuple[int | None, Path]:
     """Запустить с пустой папкой данных. Код возврата или None — ещё работает (тогда закрываем сами)."""
-    home = Path(tempfile.mkdtemp(prefix="hh-build-check-"))
-    proc = subprocess.Popen([str(app), *args], env=dict(os.environ, HH_AUTO_HOME=str(home)))
+    home = Path(tempfile.mkdtemp(prefix="job-build-check-"))
+    proc = subprocess.Popen([str(app), *args], env=dict(os.environ, JOB_AUTO_HOME=str(home)))
     deadline = time.monotonic() + wait
     while time.monotonic() < deadline and proc.poll() is None:
         time.sleep(0.5)
