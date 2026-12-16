@@ -86,7 +86,8 @@ jobs:
 
   release:
     name: Архивы → релиз
-    if: github.event_name == 'release'
+    # !cancelled(): не нашлось машины для macOS Intel (так было с 1.1.6-beta) — остальные архивы всё равно выкладываем
+    if: ${{ !cancelled() && github.event_name == 'release' }}
     needs: build
     runs-on: ubuntu-latest
     steps:
@@ -94,6 +95,20 @@ jobs:
         with:
           path: dist
           merge-multiple: true
+
+      - name: Все обязательные архивы на месте
+        working-directory: dist
+        run: |
+          ls -la
+          for system in windows.zip macos-arm64.zip linux-x86_64.tar.gz; do
+            if [ ! -f "Job-Auto-Response-$system" ]; then
+              echo "::error::Нет архива Job-Auto-Response-$system — в релиз ничего не выложено"
+              exit 1
+            fi
+          done
+          if [ ! -f Job-Auto-Response-macos-x86_64.zip ]; then
+            echo "::warning::Архива для macOS Intel нет. Нажмите Re-run failed jobs, чтобы собрать и добавить его"
+          fi
 
       - name: Версия в именах файлов и контрольные суммы
         working-directory: dist
